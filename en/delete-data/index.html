@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete data — ClipForge</title>
+<meta name="description" content="How to disconnect your ClipForge accounts, delete the data stored on your computer and remove the app's access in your Google account and other networks.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="../../assets/clipforge-logo-64.png">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="alternate" hreflang="pt-BR" href="../../excluir-dados/">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../../assets/clipforge-logo-64.png" alt="" width="32" height="32">ClipForge</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../">Home</a></li>
+        <li><a href="../privacy/">Privacy</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="./" aria-current="page">Delete data</a></li>
+        <li class="lang"><a href="../../excluir-dados/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content" class="doc">
+  <div class="wrap">
+    <div class="doc-head">
+      <h1>Delete data</h1>
+      <p class="meta">Effective date: November 28, 2026</p>
+    </div>
+
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#where">Where the data is</a></li>
+        <li><a href="#disconnect">Disconnect an account</a></li>
+        <li><a href="#delete-all">Delete everything</a></li>
+        <li><a href="#revoke">Remove access on the platforms</a></li>
+        <li><a href="#published">Videos already published</a></li>
+        <li><a href="#help">Ask for help</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h2 id="where">Where the data is</h2>
+      <p>ClipForge runs on your computer. Everything it stores (account tokens, channel data and metrics, videos, clips and backups) is in the installation's <code>data/</code> folder. The ClipForge project keeps no copy of this data on any server, so you are the one who deletes it, following the steps below.</p>
+
+      <h2 id="disconnect">Disconnect an account</h2>
+      <ol>
+        <li>Open ClipForge and go to the channels screen or the company's accounts screen.</li>
+        <li>Click disconnect (or remove) on the account.</li>
+        <li>The app deletes the account token from the database and, for a YouTube channel, the channel data, daily metrics and its video list.</li>
+      </ol>
+      <p>Performance analyses already generated stay in the database, and older database copies in <code>data/backups/</code> still hold the account data. To delete those too, follow the next step.</p>
+
+      <h2 id="delete-all">Delete everything</h2>
+      <ol>
+        <li>Stop the app. With Docker: run <code>docker compose down</code> in the installation folder.</li>
+        <li>Delete the installation's <code>data/</code> folder, including <code>data/backups/</code>. If you set up an extra backup copy folder, delete it too.</li>
+        <li>To remove the app completely, delete the installation folder and the Docker volumes (<code>docker compose down -v</code>).</li>
+      </ol>
+
+      <h2 id="revoke">Remove access on the platforms</h2>
+      <p>Deleting local data does not cancel the authorization you gave on the platform. To do that:</p>
+      <ul>
+        <li><strong>Google and YouTube:</strong> open <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, choose ClipForge and remove access.</li>
+        <li><strong>TikTok, Meta (Facebook and Instagram), Threads, X, LinkedIn and Pinterest:</strong> remove ClipForge in the connected apps and websites area of each network's security or privacy settings.</li>
+        <li><strong>Anthropic:</strong> if you turned on the AI, what was sent is handled under the Anthropic account used in the installation; requests about that data go to Anthropic.</li>
+      </ul>
+
+      <h2 id="published">Videos already published</h2>
+      <p>Published clips stay on your channels. To take them down, delete them in YouTube Studio or on the network where they were published.</p>
+
+      <h2 id="help">Ask for help</h2>
+      <p>For questions or data requests, write to <a href="mailto:resolutioncode@gmail.com">resolutioncode@gmail.com</a>. We reply within 7 days.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="../">Home</a></li>
+      <li><a href="../privacy/">Privacy policy</a></li>
+      <li><a href="../terms/">Terms of use</a></li>
+      <li><a href="mailto:resolutioncode@gmail.com">resolutioncode@gmail.com</a></li>
+    </ul>
+    <p>ClipForge is an independent project. It is not affiliated with YouTube, Google or the other networks mentioned.</p>
+  </div>
+</footer>
+</body>
+</html>

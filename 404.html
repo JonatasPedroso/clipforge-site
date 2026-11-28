@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada — ClipForge</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<style>
+  /* O 404 pode ser servido em qualquer caminho do site, então não depende de arquivo relativo. */
+  :root { color-scheme: light dark; --bg: #f2f4f1; --ink: #0b0c10; --ink-2: #3a3f4b; --link: #2c5700; --lime: #c5f82a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0c10; --ink: #f3f4f6; --ink-2: #d0d4db; --link: #c5f82a; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 96px 16px; }
+  h1 { font-family: "Bahnschrift", "DIN Alternate", "Arial Narrow", system-ui, sans-serif; font-size: 2.5rem; line-height: 1.1; margin: 0 0 12px; border-left: 6px solid var(--lime); padding-left: 14px; }
+  p { color: var(--ink-2); }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Página não encontrada</h1>
+  <p>O endereço que você abriu não existe neste site.</p>
+  <p lang="en">This page does not exist.</p>
+  <p id="links">Volte para a página inicial do ClipForge.</p>
+</main>
+<script>
+  // GitHub Pages serve o 404 em qualquer caminho: monta o link para a raiz do site (primeira pasta do endereço).
+  (function () {
+    var parts = location.pathname.split("/").filter(Boolean);
+    var base = location.hostname.endsWith("github.io") && parts.length ? "/" + parts[0] + "/" : "/";
+    var p = document.getElementById("links");
+    function link(href, text) { var a = document.createElement("a"); a.href = href; a.textContent = text; return a; }
+    p.textContent = "Volte para a ";
+    p.appendChild(link(base, "página inicial"));
+    p.appendChild(document.createTextNode(" ou veja a "));
+    p.appendChild(link(base + "privacidade/", "política de privacidade"));
+    p.appendChild(document.createTextNode("."));
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer"><title>ClipForge · voltando para o app</title></head>
+<body style="font-family:system-ui;background:#0b0c10;color:#e8eaed;padding:24px">
+<p>Voltando para o ClipForge no seu computador…</p>
+<script>
+// Repassa code e state para a API local (o code sozinho não serve sem o client_secret, que fica no PC).
+// Troque 8090 se mudar CLIPFORGE_API_PORT. Nada é registrado neste site.
+location.replace("http://localhost:8090/api/auth/meta/callback" + location.search);
+</script>
+</body></html>

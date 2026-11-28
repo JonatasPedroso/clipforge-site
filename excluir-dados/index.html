@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excluir dados — ClipForge</title>
+<meta name="description" content="Como desconectar as contas do ClipForge, apagar os dados guardados no seu computador e tirar o acesso do app na sua conta Google e nas outras redes.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="../assets/clipforge-logo-64.png">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="alternate" hreflang="en" href="../en/delete-data/">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/clipforge-logo-64.png" alt="" width="32" height="32">ClipForge</a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="../">Início</a></li>
+        <li><a href="../privacidade/">Privacidade</a></li>
+        <li><a href="../termos/">Termos</a></li>
+        <li><a href="./" aria-current="page">Excluir dados</a></li>
+        <li class="lang"><a href="../en/delete-data/" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" class="doc">
+  <div class="wrap">
+    <div class="doc-head">
+      <h1>Excluir dados</h1>
+      <p class="meta">Vigência: 28 de novembro de 2026</p>
+    </div>
+
+    <nav class="toc" aria-labelledby="toc-titulo">
+      <h2 id="toc-titulo">Nesta página</h2>
+      <ol>
+        <li><a href="#onde">Onde estão os dados</a></li>
+        <li><a href="#desconectar">Desconectar uma conta</a></li>
+        <li><a href="#apagar-tudo">Apagar tudo</a></li>
+        <li><a href="#revogar">Tirar o acesso nas plataformas</a></li>
+        <li><a href="#publicados">Vídeos já publicados</a></li>
+        <li><a href="#ajuda">Pedir ajuda</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h2 id="onde">Onde estão os dados</h2>
+      <p>O ClipForge roda no seu computador. Tudo o que ele guarda (tokens das contas, dados e métricas dos canais, vídeos, cortes e backups) está na pasta <code>data/</code> da instalação. O projeto ClipForge não tem cópia desses dados em nenhum servidor, então quem apaga é você, seguindo os passos abaixo.</p>
+
+      <h2 id="desconectar">Desconectar uma conta</h2>
+      <ol>
+        <li>Abra o ClipForge e vá à tela de canais ou de contas da empresa.</li>
+        <li>Clique em desconectar (ou remover) na conta.</li>
+        <li>O app apaga do banco o token da conta e, no caso de um canal do YouTube, os dados do canal, as métricas diárias e a lista de vídeos dele.</li>
+      </ol>
+      <p>As análises de desempenho já geradas continuam no banco, e as cópias antigas do banco em <code>data/backups/</code> ainda têm os dados da conta. Para apagar isso também, siga o próximo passo.</p>
+
+      <h2 id="apagar-tudo">Apagar tudo</h2>
+      <ol>
+        <li>Pare o app. No Docker: <code>docker compose down</code> na pasta da instalação.</li>
+        <li>Apague a pasta <code>data/</code> da instalação, incluindo <code>data/backups/</code>. Se você configurou uma pasta extra de cópia dos backups, apague-a também.</li>
+        <li>Se quiser remover o app por completo, apague a pasta da instalação e os volumes do Docker (<code>docker compose down -v</code>).</li>
+      </ol>
+
+      <h2 id="revogar">Tirar o acesso nas plataformas</h2>
+      <p>Apagar os dados locais não cancela a autorização que você deu na plataforma. Para isso:</p>
+      <ul>
+        <li><strong>Google e YouTube:</strong> abra <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, escolha ClipForge e clique em remover acesso.</li>
+        <li><strong>TikTok, Meta (Facebook e Instagram), Threads, X, LinkedIn e Pinterest:</strong> remova o ClipForge na área de apps e sites conectados das configurações de segurança ou privacidade de cada rede.</li>
+        <li><strong>Anthropic:</strong> se você ligou a IA, o tratamento do que foi enviado segue a conta da Anthropic usada na instalação; os pedidos sobre esses dados são feitos à Anthropic.</li>
+      </ul>
+
+      <h2 id="publicados">Vídeos já publicados</h2>
+      <p>Os cortes publicados ficam nos seus canais. Para tirá-los do ar, apague-os no YouTube Studio ou na rede onde foram publicados.</p>
+
+      <h2 id="ajuda">Pedir ajuda</h2>
+      <p>Para dúvidas ou pedidos sobre dados, escreva para <a href="mailto:resolutioncode@gmail.com">resolutioncode@gmail.com</a>. Respondemos em até 7 dias.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="../">Início</a></li>
+      <li><a href="../privacidade/">Política de privacidade</a></li>
+      <li><a href="../termos/">Termos de uso</a></li>
+      <li><a href="mailto:resolutioncode@gmail.com">resolutioncode@gmail.com</a></li>
+    </ul>
+    <p>ClipForge é um projeto independente. Não é afiliado ao YouTube, ao Google ou às outras redes citadas.</p>
+  </div>
+</footer>
+</body>
+</html>
