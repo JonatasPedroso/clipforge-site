@@ -61,7 +61,7 @@
       <h2 id="resumo">1. Resumo</h2>
       <div class="callout">
         <p>O ClipForge é um app que roda no seu computador. Os dados da sua conta Google, do YouTube e das outras redes ficam no seu computador, na pasta <code>data/</code> da instalação. Não existe servidor do ClipForge na internet que receba esses dados.</p>
-        <p>Saem do seu computador só: as chamadas às APIs do YouTube, do Google e das redes que você conectar; e, se a IA estiver ligada, os dados enviados à Anthropic (empresa do modelo Claude), descritos na <a href="#ia">seção 6</a>, inclusive métricas do seu canal do YouTube. Nada é vendido nem usado para publicidade.</p>
+        <p>Saem do seu computador só: as chamadas às APIs do YouTube, do Google e das redes que você conectar; e, se a IA estiver ligada, os dados enviados à Anthropic (empresa do modelo Claude), descritos na <a href="#ia">seção 6</a>, inclusive métricas do seu canal do YouTube; e, se você conectar o Google Drive, as cópias descritas em <a href="#drive">Google Drive (opcional)</a>, que vão para o <strong>seu próprio</strong> Drive. Nada é vendido nem usado para publicidade.</p>
       </div>
       <p>O ClipForge usa os Serviços de API do YouTube. Ao usar o app com o YouTube, você concorda com os <a href="https://www.youtube.com/t/terms">Termos de Serviço do YouTube</a>. O Google trata os dados da sua conta conforme a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>.</p>
 
@@ -74,6 +74,7 @@
         <li><strong>Banco de dados local:</strong> um arquivo SQLite em <code>data/clipforge.db</code>, no seu computador.</li>
         <li><strong>Arquivos locais:</strong> vídeos de origem baixados, transcrições, cortes renderizados e miniaturas, em subpastas de <code>data/</code>.</li>
         <li><strong>Cópias de segurança:</strong> o app faz um backup diário do banco em <code>data/backups/</code> e guarda até 7 diárias, 4 semanais e 6 mensais (ou seja, uma cópia pode ficar até cerca de 6 meses). Os backups contêm os mesmos dados do banco, inclusive os tokens.</li>
+        <li><strong>Google Drive (opcional):</strong> se você conectar o seu Google Drive, o app guarda nele, na pasta <code>ClipForge</code>, os cortes prontos, as miniaturas, uma cópia do banco <strong>sem tokens</strong> e as provas de autorização (veja <a href="#drive">Google Drive (opcional)</a>). Esses arquivos ficam na sua conta Google, não em um servidor do ClipForge.</li>
         <li><strong>Rede:</strong> a interface e a API do app ficam presas ao endereço local do computador (<code>127.0.0.1</code>). A exceção é a porta de compartilhamento usada para mandar um corte ao celular (Kwai) por QR code, que fica visível na sua rede local e só entrega arquivos com um link temporário.</li>
       </ul>
 
@@ -87,12 +88,22 @@
             <tr><td><code>openid</code>, <code>email</code></td><td>Identificar a conta conectada e mostrar o e-mail dela no app; conferir, ao reconectar, se você escolheu a mesma conta.</td></tr>
             <tr><td><code>youtube.readonly</code></td><td>Ler os dados do canal (nome, identificador, foto, inscritos, total de visualizações e de vídeos) e a lista de vídeos do canal com as estatísticas públicas deles.</td></tr>
             <tr><td><code>youtube.upload</code></td><td>Enviar os cortes que você publicou ou agendou.</td></tr>
-            <tr><td><code>youtube.force-ssl</code></td><td>Gerenciar os vídeos enviados pelo app: definir ou mudar o horário de publicação, tornar público ou não listado, editar título e descrição, enviar a miniatura, conferir o status e restrições de direitos e apagar um envio duplicado ou que o próprio app substituiu. O app não lê nem publica comentários.</td></tr>
+            <tr><td><code>youtube.force-ssl</code></td><td>Gerenciar os vídeos enviados pelo app: definir ou mudar o horário de publicação, tornar público ou não listado, editar título e descrição, enviar a miniatura, conferir o status e restrições de direitos e apagar um envio duplicado ou que o próprio app substituiu. Ler os comentários dos vídeos do seu canal e publicar, em nome do canal, respostas a eles e um primeiro comentário em cada corte (veja <a href="#comentarios">Comentários dos seus vídeos</a>).</td></tr>
             <tr><td><code>yt-analytics.readonly</code></td><td>Mostrar no painel de desempenho as métricas do canal e dos vídeos.</td></tr>
             <tr><td><code>yt-analytics-monetary.readonly</code></td><td>Mostrar a receita estimada do canal no painel (só tem dado em canais monetizados).</td></tr>
+            <tr><td><code>drive.file</code> (opcional)</td><td>Ver e gerenciar os arquivos do Google Drive criados por este app: guardar e trazer de volta o arquivo e o backup do ClipForge no seu Drive. Pedido só quando você clica em “Conectar Google Drive”, numa conexão separada da do YouTube.</td></tr>
           </tbody>
         </table>
       </div>
+
+      <h3 id="drive">Google Drive (opcional)</h3>
+      <p>Conectar o Google Drive é opcional e serve de arquivo e backup: o trabalho (download, transcrição, edição e o banco) continua no seu computador. Com o Drive conectado, o app envia para o <strong>seu</strong> Drive, dentro da pasta <code>ClipForge</code>:</p>
+      <ul>
+        <li><strong>Cortes prontos</strong> (<code>ClipForge/cortes/</code>): o vídeo final do corte (4K e/ou 1080p, conforme você escolher) e a miniatura, antes de o app apagá-los do computador para liberar espaço. Você pode trazer um corte de volta pelo botão “Restaurar do Drive”.</li>
+        <li><strong>Backup do banco sem tokens</strong> (<code>ClipForge/backups/</code>): depois de cada backup local, uma cópia do banco com os tokens de acesso, as chaves secretas, os dados de notificação do navegador e os links temporários apagados. Ficam lá os 30 backups diários mais recentes e o primeiro de cada mês por 12 meses; os mais antigos são apagados pelo próprio app.</li>
+        <li><strong>Provas de autorização</strong> (<code>ClipForge/provas/</code>): o registro das liberações de cortes dos canais, das autorizações de parceiros e das licenças dos vídeos cortados, quando mudam.</li>
+      </ul>
+      <p>A permissão pedida (<code>drive.file</code>) só deixa o app ver e mexer nos arquivos e pastas que ele mesmo criou: o resto do seu Drive continua invisível para ele. O app nunca apaga nada no seu Drive além dos backups antigos da regra acima e de um envio que chegou corrompido (conferência do md5), guarda no computador só o token dessa conexão, o e-mail da conta e os identificadores dos arquivos que criou, e lê o espaço usado e o limite da conta para mostrar na tela. Os arquivos no Drive seguem a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>.</p>
 
       <h3>O que é guardado no seu computador</h3>
       <ul>
@@ -103,7 +114,16 @@
         <li><strong>Curva de retenção dos Shorts:</strong> cerca de 100 pontos por Short com pelo menos 100 visualizações, apagados sozinhos 30 dias depois da leitura.</li>
         <li><strong>Cortes enviados:</strong> identificador do vídeo no YouTube, horário agendado, status de publicação e resultado da conferência de direitos.</li>
       </ul>
-      <p>O app lê só a quantidade de comentários, nunca o texto deles. Enquanto o canal estiver conectado, o app atualiza as métricas a cada 6 horas (cobrindo os últimos 90 dias) e as mostra só para você, no app.</p>
+      <p>Enquanto o canal estiver conectado, o app atualiza as métricas a cada 6 horas (cobrindo os últimos 90 dias) e as mostra só para você, no app. O texto dos comentários só é lido pelo recurso de comentários, descrito a seguir.</p>
+
+      <h3 id="comentarios">Comentários dos seus vídeos</h3>
+      <p>O app pode responder sozinho os comentários dos vídeos do seu canal. Esse recurso vem ligado e pode ser desligado ou limitado na tela Comentários → “Configurar respostas”.</p>
+      <ul>
+        <li><strong>O que é lido:</strong> pela API do YouTube, os comentários dos vídeos do seu canal (texto, nome e identificador do canal de quem comentou, data, curtidas e número de respostas). Comentários com mais de 30 dias não são lidos na primeira vez; depois, só os novos.</li>
+        <li><strong>O que é guardado no seu computador:</strong> esses comentários, a categoria dada a cada um (por exemplo, elogio, pergunta ou spam), a resposta preparada ou publicada e o motivo quando o app decide não responder.</li>
+        <li><strong>O que é publicado em nome do canal:</strong> respostas curtas a comentários (com limites por dia, por vídeo e por pessoa, e uma espera de alguns minutos) e um primeiro comentário do canal em cada corte novo, com a pergunta da descrição. As respostas nunca têm link, nunca pedem dados pessoais (telefone, e-mail, endereço), nunca prometem prêmio ou dinheiro e nunca se apresentam como o criador do vídeo original. Spam, ofensa e assuntos sensíveis não são respondidos; ameaças jurídicas e mensagens do criador original viram um aviso só para você.</li>
+        <li><strong>Coração, curtida e comentário fixado:</strong> a API do YouTube não faz essas ações. Se a fila do Studio estiver ligada, um agente do Claude in Chrome faz isso no YouTube Studio, no seu próprio navegador e já logado, só nos comentários escolhidos pelo app (veja a <a href="#ia">seção 6</a>).</li>
+      </ul>
 
       <h3>Como esses dados são usados</h3>
       <ul>
@@ -123,9 +143,11 @@
         <li><strong>Escolha e correção dos cortes:</strong> título do vídeo de origem, nome do canal de origem, jogo ou assunto, licença, trechos da transcrição da fala do vídeo de origem com marcação de tempo, números de intensidade (áudio, chat, humor), e o título, gancho e duração do corte.</li>
         <li><strong>Tradução:</strong> trechos da transcrição quando o vídeo de origem não está em português.</li>
         <li><strong>Análise de desempenho (dados da API do YouTube):</strong> uma vez por dia, depois que as métricas são atualizadas, e sempre que você pede uma análise no painel, o app envia métricas do seu canal obtidas pela API do YouTube: totais do período e do período anterior (visualizações, porcentagem média assistida, inscritos ganhos e perdidos, curtidas, comentários e compartilhamentos em número, e receita estimada total do período), visualizações por dia, nome e inscritos de cada canal, e, de até 30 vídeos (os 15 de melhor desempenho e os 15 mais recentes), título, nome do canal, data, duração, visualizações, curtidas, número de comentários, porcentagem assistida e inscritos ganhos. Junto vão dados do próprio app (nota e estilo de edição de cada corte) e temas em alta públicos.</li>
+        <li><strong>Respostas a comentários (dados da API do YouTube):</strong> em lotes, o texto de cada comentário novo e o nome de quem comentou, o título do corte, o jogo ou assunto, o nome do criador e o título do vídeo de origem, as últimas respostas do canal (para não repetir) e o tom de voz que você escreveu nas configurações. A IA devolve a categoria do comentário, se vale responder e o texto da resposta, que ainda passa pelas travas do app antes de ser publicado.</li>
       </ul>
       <p><strong>Envio pelo YouTube Studio (opcional):</strong> se você ligar o envio pelo YouTube Studio, um agente do Claude in Chrome abre o YouTube Studio no seu próprio navegador, já logado, e preenche o envio do corte (arquivo, título, descrição, miniatura e horário). Durante esse envio, o conteúdo e capturas de tela das páginas do YouTube Studio que ele abre são enviados à Anthropic.</p>
-      <p><strong>Finalidade:</strong> esses dados vão para a IA só para gerar as notas, os textos e as recomendações que aparecem para você no próprio app e, no envio pelo YouTube Studio, para fazer o envio que você agendou. O ClipForge não usa esses dados para treinar modelos de IA e não guarda o texto enviado à IA; guarda só o resultado (os textos e recomendações) no banco local.</p>
+      <p><strong>Coração, curtida e fixar pelo YouTube Studio:</strong> com a fila do Studio ligada em Comentários, o mesmo agente abre a página de comentários de um vídeo no YouTube Studio e marca coração, curtida ou fixa o comentário escolhido. As instruções enviadas ao modelo levam só o identificador do comentário e uma impressão digital (hash) do texto, não o texto; o conteúdo e capturas de tela da página de comentários que ele abre podem ser enviados à Anthropic.</p>
+      <p><strong>Finalidade:</strong> esses dados vão para a IA só para gerar as notas, os textos, as respostas aos comentários e as recomendações que aparecem para você no próprio app e, no YouTube Studio, para fazer o envio que você agendou e as ações de comentário da fila. O ClipForge não usa esses dados para treinar modelos de IA e não guarda o texto enviado à IA; guarda só o resultado (os textos e recomendações) no banco local.</p>
       <p><strong>Na Anthropic:</strong> o tratamento lá segue os termos da conta da Anthropic usada na instalação. Pela API da Anthropic (termos comerciais), a Anthropic informa que não usa os dados enviados para treinar modelos. Pelo Claude Code com assinatura pessoal (Claude Pro ou Max), vale a configuração de privacidade dessa conta: desligue a opção que permite usar as conversas para melhorar os modelos se não quiser esse uso. Veja a <a href="https://www.anthropic.com/legal/privacy">política de privacidade da Anthropic</a>.</p>
 
       <h2 id="redes">7. Outras redes</h2>
@@ -138,14 +160,14 @@
       <p>Cada rede trata os dados conforme a política dela.</p>
 
       <h2 id="compartilhamento">8. Compartilhamento</h2>
-      <p>O ClipForge não vende nem aluga dados e não os compartilha com anunciantes, corretores de dados ou revendedores de informação. Os únicos destinos são os descritos acima: o Google/YouTube e as redes que você conectou (para executar o que você pediu) e a Anthropic (para os recursos de IA, se ligados). Os seus dados só seriam revelados se a lei exigir.</p>
+      <p>O ClipForge não vende nem aluga dados e não os compartilha com anunciantes, corretores de dados ou revendedores de informação. Os únicos destinos são os descritos acima: o Google/YouTube e as redes que você conectou (para executar o que você pediu; as respostas aos comentários ficam públicas no YouTube, como qualquer comentário) e a Anthropic (para os recursos de IA, se ligados). Os seus dados só seriam revelados se a lei exigir.</p>
 
       <h2 id="uso-limitado">9. Uso Limitado do Google</h2>
       <div class="callout">
         <p>O uso e a transferência, pelo ClipForge, de informações recebidas das APIs do Google para qualquer outro app seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p>
       </div>
       <ul>
-        <li>Os dados do Google são usados só para os recursos do app que você vê e usa: publicar, agendar, mostrar o desempenho e gerar a análise de desempenho do painel.</li>
+        <li>Os dados do Google são usados só para os recursos do app que você vê e usa: publicar, agendar, mostrar o desempenho, gerar a análise de desempenho do painel, ler e responder os comentários dos vídeos do seu canal e, se você conectar o Drive, guardar e restaurar o arquivo e o backup no seu Drive.</li>
         <li>Os dados só são transferidos para fornecer esses recursos (como o envio à IA descrito na seção 6), por segurança ou para cumprir a lei.</li>
         <li>Os dados nunca são usados para publicidade, vendidos, usados para decidir crédito ou empréstimo, nem usados para criar, treinar ou melhorar modelos de IA ou aprendizado de máquina genéricos.</li>
         <li>Ninguém do projeto ClipForge lê os seus dados: eles ficam no seu computador.</li>
@@ -154,9 +176,11 @@
       <h2 id="retencao">10. Por quanto tempo e como apagar</h2>
       <ul>
         <li><strong>Tokens e dados do canal:</strong> ficam enquanto o canal estiver conectado. Ao desconectar o canal no app, o app apaga o token, os dados do canal, as métricas diárias e a lista de vídeos desse canal do banco.</li>
-        <li><strong>Vídeos e cortes:</strong> o vídeo de origem é apagado sozinho depois do uso; o arquivo final do corte é apagado depois de publicado no YouTube (o corte fica visível no YouTube).</li>
+        <li><strong>Vídeos e cortes:</strong> o vídeo de origem é apagado sozinho depois do uso; o arquivo final do corte é apagado depois de publicado no YouTube (o corte fica visível no YouTube); com o Google Drive conectado e o arquivo de cortes ligado, só depois de a cópia estar conferida no seu Drive (exceto com o disco quase cheio, quando o app apaga sem a cópia e avisa).</li>
         <li><strong>Análises de desempenho:</strong> os resumos e recomendações gerados ficam no banco local mesmo depois de desconectar o canal, até você apagar a pasta <code>data/</code>.</li>
+        <li><strong>Comentários:</strong> os comentários lidos e as respostas preparadas ficam no banco local (e nas cópias do banco, inclusive a do Drive) mesmo depois de desconectar o canal, até você apagar a pasta <code>data/</code>. As respostas e os comentários que o app publicou ficam no YouTube até você apagá-los lá.</li>
         <li><strong>Backups:</strong> cópias antigas do banco ficam em <code>data/backups/</code> por até cerca de 6 meses, a menos que você as apague.</li>
+        <li><strong>Google Drive:</strong> os cortes, miniaturas e provas enviados ficam no seu Drive até você apagá-los lá; as cópias do banco sem tokens seguem a regra de 30 diárias + a primeira de cada mês por 12 meses. Desconectar o Drive no app apaga o token dessa conexão do computador e não apaga nada no Drive.</li>
         <li><strong>Apagar tudo:</strong> pare o app e apague a pasta <code>data/</code>. O passo a passo está em <a href="../excluir-dados/">Excluir dados</a>.</li>
       </ul>
       <p>Como os dados estão no seu computador, você pode apagá-los na hora. Se precisar de ajuda, escreva para o contato abaixo; respondemos em até 7 dias.</p>
@@ -164,6 +188,7 @@
       <h2 id="revogar">11. Como tirar o acesso</h2>
       <ul>
         <li><strong>Google/YouTube:</strong> na página de permissões da sua conta Google, <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, escolha ClipForge e remova o acesso. Depois, desconecte o canal no app para apagar os dados locais.</li>
+        <li><strong>Google Drive:</strong> em Integrações → Armazenamento → Configurar armazenamento, clique em “Desconectar” (o token sai do computador; os arquivos continuam no seu Drive, na pasta <code>ClipForge</code>, até você apagá-los). Para cortar o acesso também no Google, remova o ClipForge em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
         <li><strong>Outras redes:</strong> desconecte no app e remova o app nas configurações de apps conectados de cada rede.</li>
       </ul>
 
@@ -174,7 +199,7 @@
       <p>Este site não usa cookies, analytics nem scripts de terceiros. O app não tem telemetria nem envia estatísticas de uso a ninguém; no navegador, ele guarda só preferências da interface (por exemplo, a empresa selecionada e o modo de exibição da agenda). Se você ativar as notificações do navegador, os avisos do app passam pelo serviço de notificações do seu navegador (Google, Mozilla, Apple ou Microsoft) até chegar a você.</p>
 
       <h2 id="lgpd">14. LGPD: base legal e seus direitos</h2>
-      <p>Os dados das suas contas são tratados para executar o serviço que você pediu ao conectar as contas e usar o app (art. 7º, V, da Lei 13.709/2018) e com o seu consentimento dado na tela de autorização de cada plataforma (art. 7º, I), que você pode retirar a qualquer momento. Falas de terceiros presentes nos vídeos de origem públicos são tratadas para criar cortes com permissão do criador e crédito a ele (legítimo interesse, art. 7º, IX).</p>
+      <p>Os dados das suas contas são tratados para executar o serviço que você pediu ao conectar as contas e usar o app (art. 7º, V, da Lei 13.709/2018) e com o seu consentimento dado na tela de autorização de cada plataforma (art. 7º, I), que você pode retirar a qualquer momento. Falas de terceiros presentes nos vídeos de origem públicos são tratadas para criar cortes com permissão do criador e crédito a ele (legítimo interesse, art. 7º, IX). Os comentários que outras pessoas deixam nos vídeos do seu canal são tratados para responder a elas e entender o que o público pede (legítimo interesse, art. 7º, IX).</p>
       <p>Você tem direito a confirmação, acesso, correção, anonimização, portabilidade, eliminação, informação sobre compartilhamento e revogação do consentimento (art. 18). Quase tudo você faz direto no app ou apagando a pasta <code>data/</code>; para qualquer pedido, escreva para <a href="mailto:resolutioncode@gmail.com">resolutioncode@gmail.com</a>. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
 
       <h2 id="criancas">15. Crianças</h2>
